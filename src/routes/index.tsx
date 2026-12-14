@@ -39,13 +39,13 @@ import heroBg from "@/assets/hero-bg.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Michal Wyatt — Software & Mobile App Developer" },
+      { title: "Michal Wyatt — Software Engineering Student & Developer" },
       {
         name: "description",
         content:
-          "Portfolio of Michal Wyatt — Software & Mobile App Developer in East Texas building secure, user-friendly solutions with faith and purpose.",
+          "Portfolio of Michal Wyatt — Software Engineering Student & Developer in East Texas building secure, user-friendly solutions with faith and purpose.",
       },
-      { property: "og:title", content: "Michal Wyatt — Software & Mobile App Developer" },
+      { property: "og:title", content: "Michal Wyatt — Software Engineering Student & Developer" },
       {
         property: "og:description",
         content: "Projects, career roadmap, and story of a developer rooted in faith, family, and craft.",
@@ -67,18 +67,11 @@ const NAV = [
 
 const TIMELINE = [
   {
-    year: "2024 — Present",
-    title: "BS Software Engineering",
+    year: "In progress",
+    title: "B.S. Software Engineering (C# track)",
     org: "Western Governors University",
     icon: GraduationCap,
-    detail: "Pursuing a degree focused on secure software design, mobile development, and full-stack engineering.",
-  },
-  {
-    year: "2023",
-    title: "CompTIA Security+ Certified",
-    org: "CompTIA",
-    icon: Shield,
-    detail: "Foundational cybersecurity certification — threat analysis, risk management, and secure architecture.",
+    detail: "Bachelor's degree in progress on the C# track.",
   },
   {
     year: "2022 — Present",
@@ -104,9 +97,53 @@ const TIMELINE = [
   },
 ];
 
-const SKILLS = [
-  "C#", ".NET", "Flutter", "Dart", "Angular", "TypeScript",
-  "C++", "Python", "SQL", "Git", "REST APIs", "Security+",
+const SKILL_GROUPS = [
+  {
+    label: "Languages",
+    items: ["C#", "Java", "JavaScript", "Python", "HTML & CSS", "SQL", "C++", "Visual Basic / VB.NET"],
+  },
+  {
+    label: "Frameworks & platforms",
+    items: [".NET", "Android"],
+  },
+  {
+    label: "Databases",
+    items: ["MySQL", "Microsoft SQL Server", "PostgreSQL", "SQLite"],
+  },
+  {
+    label: "Design",
+    items: ["UI design", "UX design"],
+  },
+  {
+    label: "Tools",
+    items: [
+      "Visual Studio",
+      "VS Code",
+      "Android Studio",
+      "NetBeans",
+      "Unity",
+      "MySQL Workbench",
+      "Git & GitHub",
+      "Krita",
+      "GIMP",
+    ],
+  },
+];
+
+const CREDENTIALS = [
+  {
+    title: "WGU Front-End Developer Certificate",
+    detail: "Western Governors University, May 2026",
+  },
+  {
+    title: "LinkedIn Skill Assessments passed",
+    detail: "C#, C++, Java, MySQL",
+  },
+  {
+    title: "LinkedIn Learning",
+    detail:
+      "Learning C# Algorithms (2022), Learning C++ (2021), Advanced SQL for Query Tuning and Performance Optimization (2020), Android Studio Essential Training (2023), Git Essential Training (2025)",
+  },
 ];
 
 type Project = {
@@ -304,7 +341,7 @@ function Portfolio() {
               Michal <span className="text-gradient">Wyatt</span>
             </h1>
             <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-xl leading-relaxed">
-              Software &amp; Mobile App Developer — building secure, user-friendly solutions with
+              Software Engineering Student &amp; Developer — building secure, user-friendly solutions with
               <span className="text-foreground font-medium"> faith &amp; purpose</span>.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -355,8 +392,8 @@ function Portfolio() {
         <div className="grid md:grid-cols-3 gap-8">
           <div className="md:col-span-2 space-y-5 text-base md:text-lg leading-relaxed text-muted-foreground">
             <p>
-              I'm a software and mobile app developer in East Texas, pursuing a BS in Software
-              Engineering at <span className="text-foreground font-medium">WGU</span>. My
+              I'm a software engineering student and developer in East Texas, pursuing a B.S. in
+              Software Engineering (C# track) at <span className="text-foreground font-medium">WGU</span>. My
               background spans <span className="text-foreground font-medium">ministry IT</span>,
               student leadership as former SGA Vice President, and a deep love for building tools
               that actually help people.
@@ -375,23 +412,33 @@ function Portfolio() {
           </div>
           <Card className="p-6 bg-card border-border shadow-card-soft">
             <h3 className="font-display text-lg font-semibold mb-4">Skills &amp; Stack</h3>
-            <div className="flex flex-wrap gap-2">
-              {SKILLS.map((s) => (
-                <Badge key={s} variant="secondary" className="font-normal">
-                  {s}
-                </Badge>
+            <div className="space-y-4">
+              {SKILL_GROUPS.map((group) => (
+                <div key={group.label}>
+                  <div className="text-xs font-medium uppercase tracking-[0.16em] text-[color:var(--forest)] mb-2">
+                    {group.label}
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <Badge key={item} variant="secondary" className="font-normal">
+                        {item}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
               ))}
             </div>
-            <div className="mt-6 pt-6 border-t border-border space-y-2 text-sm">
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <Shield className="h-4 w-4 text-[color:var(--forest)]" /> CompTIA Security+
-              </div>
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <GraduationCap className="h-4 w-4 text-[color:var(--forest)]" /> BS Software Engineering · WGU
-              </div>
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <Award className="h-4 w-4 text-[color:var(--forest)]" /> LinkedIn Learning certifications
-              </div>
+            <div className="mt-6 pt-6 border-t border-border space-y-3 text-sm">
+              <h3 className="font-display text-lg font-semibold text-foreground">Credentials</h3>
+              {CREDENTIALS.map((item) => (
+                <div key={item.title} className="text-muted-foreground">
+                  <div className="flex items-start gap-2 text-foreground">
+                    <Award className="h-4 w-4 mt-0.5 shrink-0 text-[color:var(--forest)]" />
+                    <span>{item.title}</span>
+                  </div>
+                  <p className="mt-1 pl-6 leading-relaxed">{item.detail}</p>
+                </div>
+              ))}
             </div>
           </Card>
         </div>
