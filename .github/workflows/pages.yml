@@ -1,5 +1,6 @@
 name: Deploy to GitHub Pages
 
+# Settings → Pages → Source must be "GitHub Actions", or deploy-pages returns 404.
 on:
   push:
     branches: ["main"]
