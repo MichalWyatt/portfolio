@@ -33,7 +33,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Toaster, toast } from "sonner";
-const portrait = "https://media.licdn.com/dms/image/v2/D5603AQFMGXLAQwb8YQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1723061608087?e=1783555200&v=beta&t=zAHlWXJ9ku_cHERG5zM6MhMT40gtSnx8jAXous6I5Aw"
+import portrait from "@/assets/michal-portrait.jpg";
 import heroBg from "@/assets/hero-bg.jpg";
 
 export const Route = createFileRoute("/")({
@@ -95,11 +95,12 @@ const TIMELINE = [
     detail: "Built and maintained tools for missionaries worldwide. First professional exposure to mission-driven software.",
   },
   {
-    year: "2021 — 2022",
-    title: "Student Government VP",
-    org: "Kilgore College",
+    year: "2020 — 2022",
+    title: "AAS Computer Programming Technology",
+    org: "Texas State Technical College",
     icon: Award,
-    detail: "Led student initiatives, learned servant leadership, and represented the student body in governance.",
+    detail:
+      "Associate degree in application programming. Served as Student Government Association Vice President.",
   },
 ];
 

@@ -6,10 +6,29 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+const githubPages = process.env.GITHUB_PAGES === "true";
+
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    // Static HTML for GitHub Pages. A normal build stays on the default SSR path.
+    ...(githubPages
+      ? {
+          prerender: {
+            enabled: true,
+            crawlLinks: false,
+          },
+        }
+      : {}),
   },
+  ...(githubPages
+    ? {
+        vite: {
+          // Project site: https://michalwyatt.github.io/portfolio/
+          base: "/portfolio/",
+        },
+      }
+    : {}),
 });
