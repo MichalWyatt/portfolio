@@ -78,7 +78,7 @@ const TIMELINE = [
     title: "IT & Media — Northside Christian Center",
     org: "Ministry IT",
     icon: Heart,
-    detail: "Run media systems, livestream infrastructure, and internal tools that serve the church community weekly.",
+    detail: "Redesigned the church website and mobile app on Subsplash.",
   },
   {
     year: "2022",
