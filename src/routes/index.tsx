@@ -187,6 +187,7 @@ const PROJECTS: Project[] = [
     longDescription:
       "A Texas State Technical College class final project. It browses games from a SQL Server database, shows cover art, takes a quantity, adds games to a cart, and calculates subtotal, 8.25% tax, and net total. Checkout prints a receipt with Crystal Reports. In December 2026 the database was rebuilt locally on SQL Server LocalDB in Visual Studio, with help from Grok, so it runs without the school's server.",
     tech: ["C#", "WinForms", "SQL Server", "Crystal Reports"],
+    repo: "https://github.com/MichalWyatt/MadMaxGaming-CS",
     status: "shipped",
     previews: [
       { src: previewUrl("previews/mad-max-gaming/menu.webp"), alt: "Main menu of the Mad Max Gaming video game shop", kind: "image" },
@@ -245,14 +246,6 @@ const PROJECTS: Project[] = [
     tech: ["Python", "Flask"],
     repo: "https://github.com/MichalWyatt/my_flask_app",
     status: "shipped",
-  },
-  {
-    name: "Angular World Map",
-    description: "Interactive global ministry visualization.",
-    longDescription:
-      "Angular + D3 world map for visualizing ministry reach, missions data, and partner organizations. Designed for storytelling and stewardship reports.",
-    tech: ["Angular", "TypeScript", "D3"],
-    status: "planned",
   },
   {
     name: "Carmel by the Sea Ministry",
@@ -369,7 +362,7 @@ function Portfolio() {
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-background/60 via-background/80 to-background" aria-hidden />
 
-        <div className="mx-auto max-w-6xl px-6 grid md:grid-cols-[1.3fr_1fr] gap-12 items-center">
+        <div className="mx-auto max-w-6xl px-6 grid md:grid-cols-[1.3fr_1fr] xl:grid-cols-[minmax(0,46rem)_minmax(0,1fr)] gap-12 items-center">
           <div className="animate-fade-up">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-card/50 text-xs text-muted-foreground mb-6">
               <MapPin className="h-3 w-3" /> East Texas · Available for opportunities
@@ -381,7 +374,7 @@ function Portfolio() {
               Software Engineering Student &amp; Developer — building secure, user-friendly solutions with
               <span className="text-foreground font-medium"> faith &amp; purpose</span>.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex w-full flex-wrap items-center justify-start gap-3 [&>*]:shrink-0">
               <Button asChild size="lg" className="gap-2">
                 <a href="#projects">
                   View Projects <ArrowRight className="h-4 w-4" />
@@ -527,8 +520,8 @@ function Portfolio() {
         </div>
       </Section>
 
-      {/* HIGHLIGHT — Slide 16 */}
-      <Section id="highlight" eyebrow="Featured · Slide 16 of 26" title="What problems I solve.">
+      {/* HIGHLIGHT */}
+      <Section id="highlight" title="What problems I solve.">
         <Card className="relative overflow-hidden border-border shadow-elegant bg-gradient-hero text-[color:var(--on-hero)]">
           <div className="absolute inset-0 opacity-20 mix-blend-overlay" style={{ backgroundImage: `url(${heroBg})`, backgroundSize: "cover" }} aria-hidden />
           <div className="relative p-8 md:p-14 grid md:grid-cols-[auto_1fr] gap-8 items-start">
@@ -773,7 +766,7 @@ function Section({
   children,
 }: {
   id: string;
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   children: React.ReactNode;
 }) {
@@ -781,9 +774,11 @@ function Section({
     <section id={id} className="py-20 md:py-28 scroll-mt-20">
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12 max-w-2xl">
-          <div className="text-xs font-medium uppercase tracking-[0.2em] text-[color:var(--forest)] mb-3">
-            {eyebrow}
-          </div>
+          {eyebrow ? (
+            <div className="text-xs font-medium uppercase tracking-[0.2em] text-[color:var(--forest)] mb-3">
+              {eyebrow}
+            </div>
+          ) : null}
           <h2 className="font-display text-3xl md:text-5xl font-semibold leading-tight">
             {title}
           </h2>
