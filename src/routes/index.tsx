@@ -74,14 +74,14 @@ const TIMELINE = [
     detail: "Bachelor's degree in progress on the C# track.",
   },
   {
-    year: "2022 — Present",
+    year: "January 2023 – June 2023",
     title: "IT & Media — Northside Christian Center",
     org: "Ministry IT",
     icon: Heart,
     detail: "Redesigned the church website and mobile app on Subsplash.",
   },
   {
-    year: "2022",
+    year: "August 2022 – June 2023",
     title: "Intern",
     org: "TECH Team Advantage",
     icon: Briefcase,
