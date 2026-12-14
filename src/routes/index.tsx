@@ -153,7 +153,7 @@ type Project = {
   tech: string[];
   repo?: string;
   demo?: string;
-  status: "shipped" | "planned";
+  status: "shipped" | "planned" | "developing";
 };
 
 const PROJECTS: Project[] = [
@@ -203,12 +203,23 @@ const PROJECTS: Project[] = [
     status: "shipped",
   },
   {
-    name: "GoodApp — Debt-Free Layaway",
-    description: "Flutter app helping families buy what they need without debt.",
+    name: "GoodApp",
+    description:
+      "GoodApp (in development): a personal app I'm building in Flutter, with help from Grok, while learning the framework.",
     longDescription:
-      "A mobile-first layaway and savings tool built in Flutter. Helps families set goals, save in disciplined increments, and purchase essentials debt-free — rooted in stewardship and dignity.",
-    tech: ["Flutter", "Dart", "Firebase"],
-    status: "planned",
+      "GoodApp (in development): a personal app I'm building in Flutter, with help from Grok, while learning the framework.",
+    tech: ["Flutter"],
+    status: "developing",
+  },
+  {
+    name: "Flask Password Manager Site",
+    description:
+      "A Flask web app with a password update form, NIST-based password validation, and logging, built in Python with help from Grok.",
+    longDescription:
+      "A Flask web app with a password update form, NIST-based password validation, and logging, built in Python with help from Grok.",
+    tech: ["Python", "Flask"],
+    repo: "https://github.com/MichalWyatt/my_flask_app",
+    status: "shipped",
   },
   {
     name: "Angular World Map",
@@ -548,6 +559,10 @@ function Portfolio() {
                   <Badge variant="outline" className="text-[10px] uppercase tracking-wider">
                     Planned
                   </Badge>
+                ) : p.status === "developing" ? (
+                  <Badge variant="outline" className="text-[10px] uppercase tracking-wider">
+                    In development
+                  </Badge>
                 ) : (
                   <Badge className="text-[10px] uppercase tracking-wider bg-[color:var(--forest)] text-[color:var(--forest-foreground)] hover:bg-[color:var(--forest)]">
                     Shipped
@@ -646,6 +661,8 @@ function Portfolio() {
                 <div className="flex items-center gap-2 mb-1">
                   {active.status === "planned" ? (
                     <Badge variant="outline" className="text-[10px] uppercase tracking-wider">Planned</Badge>
+                  ) : active.status === "developing" ? (
+                    <Badge variant="outline" className="text-[10px] uppercase tracking-wider">In development</Badge>
                   ) : (
                     <Badge className="text-[10px] uppercase tracking-wider bg-[color:var(--forest)] text-[color:var(--forest-foreground)]">Shipped</Badge>
                   )}
