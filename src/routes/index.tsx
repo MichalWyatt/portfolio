@@ -191,6 +191,19 @@ const PROJECTS: Project[] = [
     ],
   },
   {
+    name: "Mad Max Gaming",
+    description: "Texas State Technical College C# Windows Forms class final: a video game shop.",
+    longDescription:
+      "A Texas State Technical College class final project. It browses games from a SQL Server database, shows cover art, takes a quantity, adds games to a cart, and calculates subtotal, 8.25% tax, and net total. Checkout prints a receipt with Crystal Reports. In December 2026 the database was rebuilt locally on SQL Server LocalDB in Visual Studio, with help from Grok, so it runs without the school's server.",
+    tech: ["C#", "WinForms", "SQL Server", "Crystal Reports"],
+    status: "shipped",
+    previews: [
+      { src: previewUrl("previews/mad-max-gaming/menu.webp"), alt: "Main menu of the Mad Max Gaming video game shop", kind: "image" },
+      { src: previewUrl("previews/mad-max-gaming/shop.webp"), alt: "Shop grid with a game picture and an Add to Cart control", kind: "image" },
+      { src: previewUrl("previews/mad-max-gaming/cart.webp"), alt: "Cart showing a subtotal, 8.25% tax, and a total", kind: "image" },
+    ],
+  },
+  {
     name: "C++ Console Payroll",
     description: "Payroll calculator with class-based design.",
     longDescription:
