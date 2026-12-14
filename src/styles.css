@@ -64,17 +64,21 @@
   --forest: oklch(0.48 0.09 165);
   --forest-foreground: oklch(0.985 0.008 85);
 
-  /* Warm amber */
-  --amber-accent: oklch(0.78 0.13 75);
+  /* Warm amber, darkened so large gradient text clears 3:1 on the paper background */
+  --amber-accent: oklch(0.64 0.13 75);
 
   --destructive: oklch(0.55 0.22 27);
   --destructive-foreground: oklch(0.985 0 0);
 
-  --border: oklch(0.9 0.012 85);
-  --input: oklch(0.9 0.012 85);
+  /* Dark enough that input and outline borders reach 3:1 on white and paper */
+  --border: oklch(0.64 0.015 85);
+  --input: oklch(0.64 0.015 85);
   --ring: oklch(0.48 0.09 165);
 
-  --gradient-hero: linear-gradient(135deg, oklch(0.28 0.08 255) 0%, oklch(0.38 0.09 200) 50%, oklch(0.48 0.09 165) 100%);
+  /* Light ink that stays readable on the dark hero gradient in both themes */
+  --on-hero: oklch(0.985 0.008 85);
+
+  --gradient-hero: linear-gradient(135deg, oklch(0.26 0.08 255) 0%, oklch(0.34 0.09 200) 50%, oklch(0.40 0.09 165) 100%);
   --gradient-accent: linear-gradient(90deg, var(--forest), var(--amber-accent));
   --shadow-elegant: 0 20px 60px -20px oklch(0.32 0.09 255 / 0.25);
   --shadow-card: 0 4px 24px -8px oklch(0.22 0.04 250 / 0.12);
@@ -106,12 +110,15 @@
 
   --amber-accent: oklch(0.82 0.14 75);
 
-  --destructive: oklch(0.65 0.2 27);
+  --destructive: oklch(0.56 0.2 27);
   --destructive-foreground: oklch(0.98 0 0);
 
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 14%);
+  /* White at 38% meets 3:1 on the dark background and cards */
+  --border: oklch(1 0 0 / 38%);
+  --input: oklch(1 0 0 / 38%);
   --ring: oklch(0.78 0.13 75);
+
+  --on-hero: oklch(0.985 0.008 85);
 
   --gradient-hero: linear-gradient(135deg, oklch(0.18 0.05 255) 0%, oklch(0.22 0.06 200) 55%, oklch(0.28 0.08 165) 100%);
   --shadow-elegant: 0 20px 60px -20px oklch(0 0 0 / 0.6);
