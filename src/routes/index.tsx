@@ -89,10 +89,10 @@ const TIMELINE = [
   },
   {
     year: "2022",
-    title: "Intern — Missionary TECH Team",
-    org: "MTT",
+    title: "Intern",
+    org: "TECH Team Advantage",
     icon: Briefcase,
-    detail: "Built and maintained tools for missionaries worldwide. First professional exposure to mission-driven software.",
+    detail: "Contributed to early design previews for a ministry client's app before the internship ended.",
   },
   {
     year: "2020 — 2022",
