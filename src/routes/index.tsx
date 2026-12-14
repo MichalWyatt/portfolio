@@ -709,7 +709,7 @@ function ContactForm() {
     setSubmitting(true);
     const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
     const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
-    window.location.href = `mailto:hello@michalwyatt.dev?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:wyatt.michal@pm.me?subject=${subject}&body=${body}`;
     setTimeout(() => {
       setSubmitting(false);
       toast.success("Opening your email app…");
