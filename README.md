@@ -1,29 +1,15 @@
-# TanStack Start TS Template
+# Michal Wyatt – Portfolio
 
-A modern, full-stack React application starter built with **TanStack Start**, TypeScript, Tailwind CSS, and shadcn/ui components.
+My personal portfolio site, live at [michalwyatt.github.io/portfolio](https://michalwyatt.github.io/portfolio/).
 
-## ✨ Features
+## How this site was made
 
-- **TanStack Start** - Full-stack React framework with file-based routing
-- **React 19** + **TypeScript**
-- **Tailwind CSS v4** with shadcn/ui (New York style)
-- **TanStack Router** for type-safe routing and data loading
-- **TanStack Query** for server state management
-- **React Hook Form** + Zod validation
-- **Radix UI** primitives (Dialogs, Dropdowns, Tabs, etc.)
-- **Lucide React** icons
-- **ESLint** + **Prettier** configured
-- **Vite** for blazing-fast development
-- **SSR-ready** with Nitro
+I designed the content and layout, and the code was generated with AI tools (Lovable). It's built on React and TypeScript, which I'm still learning. I'm keeping it here so I can maintain it myself and understand the code better over time.
 
-## 🚀 Quick Start
+## Hosting
 
-### Prerequisites
-- [Bun](https://bun.sh) (recommended) or Node.js 20+
-- Git
+The site is published automatically to GitHub Pages whenever changes are pushed to `main`.
 
-### 1. Install Dependencies
-```bash
-bun install
-# or
-npm install
+## Contact
+
+wyatt.michal@pm.me
