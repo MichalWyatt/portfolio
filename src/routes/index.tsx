@@ -234,8 +234,9 @@ const PROJECTS: Project[] = [
     description: "Modern church + grief support website.",
     longDescription:
       "Full ministry site with sermons, events, and a dedicated grief support hub — a digital front porch for the local body and community.",
-    tech: ["TypeScript", "React", "CMS"],
-    status: "planned",
+    tech: [],
+    demo: "https://carmelbysea.org",
+    status: "shipped",
   },
 ];
 
@@ -581,18 +582,32 @@ function Portfolio() {
                 <span className="text-[color:var(--forest)] font-medium inline-flex items-center gap-1 group-hover:gap-2 transition-all">
                   Details <ArrowRight className="h-3.5 w-3.5" />
                 </span>
-                {p.repo && (
-                  <a
-                    href={p.repo}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="text-muted-foreground hover:text-foreground"
-                    aria-label={`${p.name} on GitHub`}
-                  >
-                    <Github className="h-4 w-4" />
-                  </a>
-                )}
+                <span className="inline-flex items-center gap-3">
+                  {p.demo && (
+                    <a
+                      href={p.demo}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" />
+                      {p.demo.replace(/^https?:\/\//, "")}
+                    </a>
+                  )}
+                  {p.repo && (
+                    <a
+                      href={p.repo}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-muted-foreground hover:text-foreground"
+                      aria-label={`${p.name} on GitHub`}
+                    >
+                      <Github className="h-4 w-4" />
+                    </a>
+                  )}
+                </span>
               </div>
             </Card>
           ))}
