@@ -163,15 +163,6 @@ function previewUrl(path: string) {
 
 const PROJECTS: Project[] = [
   {
-    name: "MadMaxGaming-CS",
-    description: "C# gaming utilities and engine experiments.",
-    longDescription:
-      "A growing collection of C# projects exploring game logic, OOP design, and engine fundamentals. Built as part of coursework and personal study.",
-    tech: ["C#", ".NET", "OOP"],
-    repo: "https://github.com/MichalWyatt/MadMaxGaming-CS",
-    status: "shipped",
-  },
-  {
     name: "CS Multi-Project",
     description: "2021 Texas State Technical College C# class final with a Windows Forms menu.",
     longDescription:
