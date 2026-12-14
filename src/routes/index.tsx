@@ -154,7 +154,12 @@ type Project = {
   repo?: string;
   demo?: string;
   status: "shipped" | "planned" | "developing";
+  previews?: { src: string; alt: string; kind: "image" | "video" }[];
 };
+
+function previewUrl(path: string) {
+  return `${import.meta.env.BASE_URL}${path}`;
+}
 
 const PROJECTS: Project[] = [
   {
@@ -168,12 +173,22 @@ const PROJECTS: Project[] = [
   },
   {
     name: "CS Multi-Project",
-    description: "Algorithms, data structures, and console apps in C#.",
+    description: "2021 Texas State Technical College C# class final with a Windows Forms menu.",
     longDescription:
-      "Multi-module C# repository covering algorithms, data structures, and console applications — a portfolio of computer science fundamentals.",
+      "A 2021 Texas State Technical College class final project. The main window opens a calculator, a monthly payroll form, a grade reader that lists numbers from a text file, a pig latin form, a color changer, and a file writer.",
     tech: ["C#", ".NET", "Algorithms"],
     repo: "https://github.com/MichalWyatt/CS-multi-project",
     status: "shipped",
+    previews: [
+      { src: previewUrl("previews/cs-multi-project/menu.webp"), alt: "Main menu of the 2021 C# class final, titled C# Final Project", kind: "image" },
+      { src: previewUrl("previews/cs-multi-project/calculator.webp"), alt: "Calculator form with fields for two numbers, an operator, and a result", kind: "image" },
+      { src: previewUrl("previews/cs-multi-project/payroll.webp"), alt: "Monthly payroll form with hours worked, rate of pay, and a results list", kind: "image" },
+      { src: previewUrl("previews/cs-multi-project/grades.webp"), alt: "Grade reader listing 92, 88, 76, 95, 81, and 67 from a text file", kind: "image" },
+      { src: previewUrl("previews/cs-multi-project/piglatin.webp"), alt: "Pig latin form with a word field, a Change button, and a Pig Latin result", kind: "image" },
+      { src: previewUrl("previews/cs-multi-project/color.webp"), alt: "Color changer form with Color Me and Close buttons", kind: "image" },
+      { src: previewUrl("previews/cs-multi-project/writer.webp"), alt: "File writer form with an empty list, Generate, and Close", kind: "image" },
+      { src: previewUrl("previews/cs-multi-project/demo.mp4"), alt: "Short demo opening the calculator, color changer, payroll, grade reader, pig latin, and file writer windows", kind: "video" },
+    ],
   },
   {
     name: "C++ Console Payroll",
@@ -195,12 +210,18 @@ const PROJECTS: Project[] = [
   },
   {
     name: "MD Airplane Seating",
-    description: "Seat assignment simulator.",
+    description: "Early C++ console exercise for booking one airplane seat.",
     longDescription:
-      "Airplane seating allocation program — explores 2D arrays, user input validation, and state management in a console environment.",
+      "An early C++ class exercise. A text menu can purchase a ticket or exit. Choosing a class, row, and seat letter marks that seat on a chart of 13 rows and columns A through F.",
     tech: ["C++", "Arrays"],
     repo: "https://github.com/MichalWyatt/MDAirplaneSeating",
     status: "shipped",
+    previews: [
+      { src: previewUrl("previews/md-airplane-seating/menu.webp"), alt: "Aimless Airways menu with Purchase Tickets and Exit", kind: "image" },
+      { src: previewUrl("previews/md-airplane-seating/chart.webp"), alt: "Seating chart of 13 rows and columns A through F before a seat is chosen", kind: "image" },
+      { src: previewUrl("previews/md-airplane-seating/booked.webp"), alt: "Chart after booking first class, row 1, seat A, shown as X", kind: "image" },
+      { src: previewUrl("previews/md-airplane-seating/demo.mp4"), alt: "Short demo purchasing one seat from the console menu", kind: "video" },
+    ],
   },
   {
     name: "GoodApp",
@@ -504,14 +525,14 @@ function Portfolio() {
 
       {/* HIGHLIGHT — Slide 16 */}
       <Section id="highlight" eyebrow="Featured · Slide 16 of 26" title="What problems I solve.">
-        <Card className="relative overflow-hidden border-border shadow-elegant bg-gradient-hero text-primary-foreground">
+        <Card className="relative overflow-hidden border-border shadow-elegant bg-gradient-hero text-[color:var(--on-hero)]">
           <div className="absolute inset-0 opacity-20 mix-blend-overlay" style={{ backgroundImage: `url(${heroBg})`, backgroundSize: "cover" }} aria-hidden />
           <div className="relative p-8 md:p-14 grid md:grid-cols-[auto_1fr] gap-8 items-start">
             <div className="h-16 w-16 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center flex-shrink-0">
               <Sparkles className="h-7 w-7" />
             </div>
             <div className="space-y-6">
-              <p className="text-sm uppercase tracking-[0.2em] opacity-80">Who I Am · What I Build For</p>
+              <p className="text-sm uppercase tracking-[0.2em]">Who I Am · What I Build For</p>
               <h3 className="font-display text-3xl md:text-5xl font-semibold leading-tight">
                 Real tools for real people — built with care, security, and conviction.
               </h3>
@@ -525,7 +546,7 @@ function Portfolio() {
                   <div key={title} className="rounded-xl bg-white/10 backdrop-blur p-4 border border-white/15">
                     <Icon className="h-5 w-5 mb-2" />
                     <div className="font-semibold mb-1">{title}</div>
-                    <div className="text-sm opacity-85 leading-relaxed">{body}</div>
+                    <div className="text-sm leading-relaxed">{body}</div>
                   </div>
                 ))}
               </div>
@@ -580,7 +601,7 @@ function Portfolio() {
               </div>
               <div className="mt-5 pt-4 border-t border-border flex items-center justify-between text-sm">
                 <span className="text-[color:var(--forest)] font-medium inline-flex items-center gap-1 group-hover:gap-2 transition-all">
-                  Details <ArrowRight className="h-3.5 w-3.5" />
+                  {p.previews && p.previews.length > 0 ? "Preview" : "Details"} <ArrowRight className="h-3.5 w-3.5" />
                 </span>
                 <span className="inline-flex items-center gap-3">
                   {p.demo && (
@@ -669,7 +690,7 @@ function Portfolio() {
 
       {/* PROJECT DIALOG */}
       <Dialog open={!!active} onOpenChange={(o) => !o && setActive(null)}>
-        <DialogContent className="max-w-lg">
+        <DialogContent className={active?.previews?.length ? "max-w-2xl max-h-[85vh] overflow-y-auto" : "max-w-lg"}>
           {active && (
             <>
               <DialogHeader>
@@ -687,6 +708,29 @@ function Portfolio() {
                   {active.longDescription}
                 </DialogDescription>
               </DialogHeader>
+              {active.previews && active.previews.length > 0 && (
+                <div className="space-y-3">
+                  {active.previews.map((item) =>
+                    item.kind === "video" ? (
+                      <video
+                        key={item.src}
+                        src={item.src}
+                        controls
+                        preload="metadata"
+                        aria-label={item.alt}
+                        className="w-full rounded-md border border-border bg-black"
+                      />
+                    ) : (
+                      <img
+                        key={item.src}
+                        src={item.src}
+                        alt={item.alt}
+                        className="w-full rounded-md border border-border"
+                      />
+                    ),
+                  )}
+                </div>
+              )}
               <div className="flex flex-wrap gap-1.5 pt-2">
                 {active.tech.map((t) => (
                   <Badge key={t} variant="secondary" className="font-normal">{t}</Badge>
